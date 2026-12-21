@@ -165,7 +165,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pnl.on .qq.cur.back{animation-name:qinb}
 .qn-pos{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A7F66}
 .qq-label{font-family:'Fraunces',Georgia,serif;font-size:22px!important;font-weight:700!important;line-height:1.2;margin-bottom:4px}
-.qq-label>span{display:none}
+.qq-label .qq-n{display:none}
 .qq [role=group]{grid-template-columns:1fr 1fr!important;gap:10px!important}
 .qq [role=group] button{position:relative;min-height:56px!important;font-size:15px!important;white-space:normal!important;border-radius:14px!important;box-shadow:0 1px 0 #E6D8C2,0 6px 16px -12px rgba(38,42,26,.4);transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .15s ease,box-shadow .22s ease}
 .qq [role=group] button:active{transform:scale(.97)}
@@ -179,8 +179,8 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .qnav .qn-back:disabled{opacity:0;pointer-events:none}
 .qnav .qn-next{border:1.5px solid #CDBFA6;color:#6E6550}
 .qnav .qn-next.on{border-color:#262A1A;background:#262A1A;color:#F6ECDD;box-shadow:0 10px 22px -12px rgba(38,42,26,.7)}
-.qnav .qn-next span{display:inline-block;transition:transform .2s ease}
-.qnav .qn-next.on span{transform:translateX(2px)}
+.qnav .qn-next .arr{display:inline-block;transition:transform .2s ease}
+.qnav .qn-next.on .arr{transform:translateX(2px)}
 .q-letter{display:none!important}
 .q-done .qq,.q-done .qnav{display:none!important}
 .q-done .q-letter{display:flex!important;flex:1 1 100%!important;gap:10px!important}
@@ -199,7 +199,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .proc-lead{font-size:15px!important;line-height:1.45!important}
 .proc-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
 .proc-step{padding:14px 12px!important;gap:6px!important;border-top:none!important;border-radius:14px;background:#FFFDF7;box-shadow:0 1px 0 #E6D8C2,0 8px 20px -14px rgba(38,42,26,.35)}
-.proc-step span{font-size:30px!important}
+.proc-step>span{font-size:30px!important}
 .proc-step h3{font-size:17px!important;line-height:1.15}
 .proc-step p{font-size:13px!important;line-height:1.4!important}
 }
