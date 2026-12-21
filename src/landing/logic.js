@@ -337,6 +337,10 @@ class Component extends DCLogic {
       const on = i === st.svc;
       return { ...s, itemsTxt: s.items.join(' · '), num: '0' + (i + 1), on, rot: on ? 45 : 0, rows: on ? '1fr' : '0fr', pick: () => this.setState({ svc: i }) };
     });
+    const waMsg = (txt) => 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(txt);
+    const svcCards = S.map((s) => ({ name: s.name, src: s.src, text: s.text,
+      wa: waMsg('Hola, ¿cómo están? Quiero cotizar ' + s.name.toLowerCase() + '. ¿Me podrían dar un valor y decirme qué días tienen disponibles? ¡Gracias!'),
+      waLabel: 'Cotizar ' + s.name + ' por WhatsApp' }));
     const svcImgs = S.map((s, i) => ({ src: s.src, alt: s.name, op: i === st.svc ? 1 : 0 }));
 
     // galería
@@ -439,7 +443,7 @@ class Component extends DCLogic {
       cvMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); if (this.F) this.F.mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; },
       cvLeave: () => { if (this.F) this.F.mouse = null; },
       party: st.party, pct: st.pct, partySub: st.partyUser ? 'Lo hiciste tú. La próxima vez, déjanoslo a nosotros.' : 'Así queda tu jardín con Buchu.',
-      svcs, svcImgs, svcCaption: S[st.svc] ? S[st.svc].name : '',
+      svcs, svcImgs, svcCards, waGeneral: waMsg('Hola, ¿cómo están? Les escribo para cotizar un trabajo de jardinería.'), svcCaption: S[st.svc] ? S[st.svc].name : '',
       steps: D.steps.map((x, i) => ({ n: (i < 9 ? '0' : '') + (i + 1), title: x.title, text: x.text, d: 'd' + Math.min(i + 2, 5) })),
       filters, photos, indLeft: (fi * 25) + '%', lbOpen, lb, lbImgs, lbPos: (st.lb + 1) + ' / ' + vis.length,
       lbClose: () => this.setState({ lb: -1 }),

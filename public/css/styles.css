@@ -105,3 +105,21 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .hero-lead{-webkit-line-clamp:2}
 .hero-title{font-size:30px!important}
 }
+/* Servicios: catálogo compacto en celular, lista con foto grande en computador */
+.svc-cat{display:none}
+@media (max-width:720px){
+.svc-acc,.svc-img{display:none!important}
+.svc-title{font-size:clamp(28px,8vw,34px)!important;margin-bottom:16px!important}
+.svc-cat{display:flex;flex-direction:column;gap:10px}
+.svc-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:#FFFDF7;box-shadow:0 1px 0 #E6D8C2,0 8px 20px -14px rgba(38,42,26,.35)}
+.svc-card img{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:#E6D8C2}
+.svc-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.svc-name{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:17px;line-height:1.15;color:#262A1A}
+.svc-text{font-size:13px;line-height:1.35;color:#6E6550;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc-wa{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:48px;padding:6px 8px;border-radius:10px;background:#262A1A;color:#F6ECDD;text-decoration:none;font-size:11px;font-weight:600}
+.svc-wa:hover{color:#F6ECDD}
+.svc-more{margin:6px 0 0;font-size:14px;color:#463F30;text-align:center}
+.svc-more a{color:#5A5C22;font-weight:600;text-underline-offset:4px}
+/* que el último elemento de cada sección no quede bajo el contador */
+.wrap{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}

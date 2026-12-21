@@ -102,6 +102,16 @@ content:
           - name: title
             label: Título
             type: string
+          - name: cardCta
+            label: Botón de cada servicio (celular)
+            type: string
+            description: Abre WhatsApp con un mensaje para cotizar ese servicio.
+          - name: moreText
+            label: Texto bajo el catálogo (celular)
+            type: string
+          - name: moreCta
+            label: Enlace a WhatsApp bajo el catálogo (celular)
+            type: string
           - name: items
             label: Servicios
             type: object

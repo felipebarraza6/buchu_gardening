@@ -82,8 +82,8 @@
 <div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: 48px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column">
 <span class="in" style="font-size: 14px; color: #6E6550; margin-bottom: 12px">%%services.kicker%%</span>
-<h2 class="in d1" style="margin: 0 0 28px; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%services.title%%</h2>
-<div class="in d2" style="border-top: 1px solid #DCCDB4">
+<h2 class="in d1 svc-title" style="margin: 0 0 28px; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%services.title%%</h2>
+<div class="in d2 svc-acc" style="border-top: 1px solid #DCCDB4">
 <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
 <div style="border-bottom: 1px solid #DCCDB4">
 <button class="row" sc-camel-on-click="{{ s.pick }}" aria-expanded="{{ s.on }}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 16px 8px; background: transparent; border: none; cursor: pointer; text-align: left; color: #262A1A">
@@ -100,8 +100,19 @@
 </div>
 </sc-for>
 </div>
+<!-- catálogo compacto (solo celular) -->
+<div class="in d2 svc-cat">
+<sc-for list="{{ svcCards }}" as="c" hint-placeholder-count="5">
+<div class="svc-card">
+<img src="{{ c.src }}" alt="" loading="lazy" decoding="async">
+<div class="svc-info"><span class="svc-name">{{ c.name }}</span><span class="svc-text">{{ c.text }}</span></div>
+<a class="svc-wa" href="{{ c.wa }}" target="_blank" rel="noopener" aria-label="{{ c.waLabel }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><span>%%services.cardCta%%</span></a>
 </div>
-<div class="in d3" style="flex: 1 1 420px; min-width: 0; position: relative; height: clamp(320px, 62vh, 640px); border-radius: 18px; overflow: hidden; background: #E6D8C2">
+</sc-for>
+<p class="svc-more">%%services.moreText%% <a href="{{ waGeneral }}" target="_blank" rel="noopener">%%services.moreCta%%</a></p>
+</div>
+</div>
+<div class="in d3 svc-img" style="flex: 1 1 420px; min-width: 0; position: relative; height: clamp(320px, 62vh, 640px); border-radius: 18px; overflow: hidden; background: #E6D8C2">
 <sc-for list="{{ svcImgs }}" as="im" hint-placeholder-count="5">
 <img class="fade" src="{{ im.src }}" alt="{{ im.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ im.op }}">
 </sc-for>

@@ -40,6 +40,8 @@ const dataScript = `window.__BUCHU__ = ${JSON.stringify(data).replace(/</g, '\\u
 
 const { title, description } = content.seo;
 const props = JSON.stringify({ $preview: { width: 1440, height: 900 } });
+// Versión del build para que el navegador no use estilos viejos después de publicar.
+const v = Date.now().toString(36);
 ---
 <!doctype html>
 <html lang="es">
@@ -55,7 +57,7 @@ const props = JSON.stringify({ $preview: { width: 1440, height: 900 } });
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href={`css/styles.css?v=${v}`}>
 <script is:inline set:html={dataScript}></script>
 <script is:inline src="js/resources.js"></script>
 <script is:inline src="js/dc-runtime.js"></script>
