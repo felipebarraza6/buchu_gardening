@@ -36,6 +36,16 @@ assets/fonts/         Fuentes woff2 y su licencia (OFL)
 
 El runtime carga Babel desde cdn.jsdelivr.net solo si hiciera falta compilar JSX; esta página no lo usa.
 
+## Publicar en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` publica el sitio en cada push a `main`.
+
+1. En el repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Haz push a `main` (o corre el workflow a mano en **Actions**).
+3. El sitio queda en `https://<usuario>.github.io/buchu-jardineria-landing/`.
+
+GitHub Pages en un repo privado requiere un plan pago (GitHub Pro o superior). Con el plan gratis, el repo tiene que ser público.
+
 ## Origen
 
 Se armó a partir de la exportación en un solo archivo `Buchu Jardinería - Landing.html`, separando HTML, estilos, scripts, fuentes e imágenes sin cambiar el diseño ni el comportamiento.
