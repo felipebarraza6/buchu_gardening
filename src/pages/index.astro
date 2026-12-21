@@ -35,7 +35,7 @@ const data = {
   photos: (content.works.photos || []).map((p) => ({ src: rel(p.image), alt: p.alt || '', tags: p.tags || [], size: p.size || 'normal' })),
   services: (content.services.items || []).map((s) => ({ name: s.name, src: rel(s.image), text: s.text || '', points: s.points || [] })),
   steps: content.process.steps || [],
-  ui: { next: content.quote.next || 'Siguiente', showMessage: content.quote.showMessage || 'Ver mensaje', of: content.quote.stepOf || 'de' },
+  ui: { next: content.quote.next || 'Siguiente', skip: content.quote.skip || 'Omitir', showMessage: content.quote.showMessage || 'Ver mensaje', of: content.quote.stepOf || 'de', question: content.quote.questionWord || 'Pregunta' },
 };
 const dataScript = `window.__BUCHU__ = ${JSON.stringify(data).replace(/</g, '\\u003c')};`;
 

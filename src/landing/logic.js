@@ -397,11 +397,7 @@ class Component extends DCLogic {
         const on = q.multi ? st.need.includes(i) : st[q.key] === i;
         const pick = q.multi
           ? () => this.setState({ need: on ? st.need.filter((x) => x !== i) : st.need.concat(i).sort() })
-          : () => {
-            this.setState({ [q.key]: on ? -1 : i });
-            // en celular, al elegir una opción pasa sola a la siguiente pregunta
-            if (!on && this.isPhone()) { clearTimeout(this.qt); this.qt = setTimeout(() => { if (this.state.qstep === qi) this.setState({ qstep: qi + 1, qdir: 1 }); }, 420); }
-          };
+          : () => this.setState({ [q.key]: on ? -1 : i });
         return { label, on, bg: on ? '#262A1A' : '#FFFFFF', fg: on ? '#F6ECDD' : '#262A1A', ring: on ? '#262A1A' : '#DCCDB4', pick };
       })
     }));
@@ -419,8 +415,9 @@ class Component extends DCLogic {
     if (freq) parts.push(freq + '.');
     parts.push('¿Me podrían dar un valor y decirme qué días tienen disponibles? ¡Gracias!');
     const quote = parts.join(' ');
-    const UI = D.ui || { next: 'Siguiente', showMessage: 'Ver mensaje', of: 'de' };
-    const qGo = (n) => { clearTimeout(this.qt); this.setState({ qstep: Math.max(0, Math.min(Qs.length, n)), qdir: n < st.qstep ? -1 : 1 }); };
+    const UI = D.ui || { next: 'Siguiente', skip: 'Omitir', showMessage: 'Ver mensaje', of: 'de', question: 'Pregunta' };
+    const answered = (qi) => qi === 0 ? st.need.length > 0 : st[Qs[qi].key] >= 0;
+    const qGo = (n) => { this.setState({ qstep: Math.max(0, Math.min(Qs.length, n)), qdir: n < st.qstep ? -1 : 1 }); };
 
 
     return {
@@ -479,8 +476,10 @@ class Component extends DCLogic {
       waHref: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(quote), questions, progress: Math.round((done / 4) * 100) + '%', quote,
       galSlots, galCls,
       qWrapCls: st.qstep >= Qs.length ? 'q-done' : '',
-      qPos: Math.min(st.qstep + 1, Qs.length) + ' ' + UI.of + ' ' + Qs.length,
-      qNextLabel: st.qstep >= Qs.length - 1 ? UI.showMessage : UI.next,
+      qPos: UI.question + ' ' + Math.min(st.qstep + 1, Qs.length) + ' ' + UI.of + ' ' + Qs.length,
+      qNextLabel: st.qstep >= Qs.length - 1 ? UI.showMessage : (answered(st.qstep) ? UI.next : UI.skip),
+      qNextCls: answered(Math.min(st.qstep, Qs.length - 1)) || st.qstep >= Qs.length - 1 ? 'on' : '',
+      qSegs: Qs.map((q, i) => ({ cls: i < st.qstep ? 'done' : i === st.qstep ? 'cur' : '', label: (i + 1) + ' ' + UI.of + ' ' + Qs.length })),
       qBackOff: st.qstep <= 0,
       qBack: () => qGo(st.qstep - 1), qNext: () => qGo(st.qstep + 1), qEdit: () => qGo(0)
     };

@@ -225,6 +225,9 @@ content:
           - name: next
             label: "Celular: botón siguiente pregunta"
             type: string
+          - name: skip
+            label: "Celular: botón para saltar una pregunta sin responder"
+            type: string
           - name: back
             label: "Celular: botón volver"
             type: string
@@ -233,6 +236,9 @@ content:
             type: string
           - name: stepOf
             label: "Celular: palabra entre números (1 de 4)"
+            type: string
+          - name: questionWord
+            label: "Celular: palabra antes del número (Pregunta 1 de 4)"
             type: string
           - name: edit
             label: "Celular: botón para cambiar respuestas"

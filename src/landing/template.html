@@ -123,14 +123,14 @@
 
 <!-- 2 · PROCESO -->
 <section id="proceso" class="pnl tx-c {{ p2 }}" aria-hidden="{{ h2 }}" style="background-color: #EFE2CC; color: #262A1A">
-<div class="wrap" style="gap: clamp(36px, 6vh, 72px)">
+<div class="wrap proc-wrap" style="gap: clamp(36px, 6vh, 72px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<h2 class="in" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5vw, 80px); letter-spacing: -0.03em; line-height: 0.95">%%process.title%%</h2>
-<p class="in d1" style="margin: 0; font-size: 17px; color: #463F30; max-width: 400px; line-height: 1.55">%%process.lead%%</p>
+<h2 class="in proc-title" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5vw, 80px); letter-spacing: -0.03em; line-height: 0.95">%%process.title%%</h2>
+<p class="in d1 proc-lead" style="margin: 0; font-size: 17px; color: #463F30; max-width: 400px; line-height: 1.55">%%process.lead%%</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div class="proc-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
 <sc-for list="{{ steps }}" as="sp" hint-placeholder-count="4">
-<div class="in {{ sp.d }}" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">{{ sp.n }}</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">{{ sp.title }}</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">{{ sp.text }}</p></div>
+<div class="in proc-step {{ sp.d }}" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">{{ sp.n }}</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">{{ sp.title }}</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">{{ sp.text }}</p></div>
 </sc-for>
 </div>
 </div>
@@ -178,9 +178,11 @@
 <span class="in" style="font-size: 14px; color: #6E6550">%%quote.kicker%%</span>
 <h2 class="in d1" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%quote.title%%</h2>
 </div>
-<div class="in d2" style="height: 2px; background: #E6D8C2; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{ progress }}; background: #6B6C2E; transition: width .3s ease"></div></div>
+<div class="qsteps in d2" aria-hidden="true"><sc-for list="{{ qSegs }}" as="sg" hint-placeholder-count="4"><span class="{{ sg.cls }}"><i></i></span></sc-for></div>
+<div class="in d2 q-prog" style="height: 2px; background: #E6D8C2; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{ progress }}; background: #6B6C2E; transition: width .3s ease"></div></div>
 <sc-for list="{{ questions }}" as="q" hint-placeholder-count="3">
 <div class="in d3 qq {{ q.cls }}" style="display: flex; flex-direction: column; gap: 10px">
+<span class="qn-pos" aria-live="polite">{{ qPos }}</span>
 <span class="qq-label" style="font-weight: 600; font-size: 16px"><span style="color: #6B6C2E">{{ q.n }}</span> {{ q.label }}</span>
 <div role="group" aria-label="{{ q.label }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 8px">
 <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="4">
@@ -191,8 +193,7 @@
 </sc-for>
 <div class="qnav">
 <button class="qn-back" sc-camel-on-click="{{ qBack }}" disabled="{{ qBackOff }}">← %%quote.back%%</button>
-<span class="qn-pos" aria-live="polite">{{ qPos }}</span>
-<button class="qn-next" sc-camel-on-click="{{ qNext }}">{{ qNextLabel }} →</button>
+<button class="qn-next {{ qNextCls }}" sc-camel-on-click="{{ qNext }}">{{ qNextLabel }} <span aria-hidden="true">→</span></button>
 </div>
 </div>
 <div class="in d4 q-letter" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">

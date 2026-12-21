@@ -141,32 +141,65 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .g2 .s0{grid-column:1;grid-row:1/7}.g2 .s1{grid-column:2;grid-row:1/7}
 .g1 .s0{grid-column:1/3;grid-row:1/7}
 }
-/* Cotiza en celular: una pregunta a la vez y al final el mensaje */
-.qnav,.qn-edit{display:none}
-@keyframes qin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-@keyframes qinb{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+/* Cotiza en celular: una pregunta a la vez, con pasos, botones claros y transiciones suaves */
+.qnav,.qn-edit,.qsteps,.qn-pos{display:none}
+@keyframes qin{from{opacity:0;transform:translateX(28px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes qinb{from{opacity:0;transform:translateX(-28px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes optin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes letterin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes segfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes check{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 @media (max-width:720px){
 .q-wrap{gap:16px!important;align-content:flex-start!important}
 .q-wrap h2{font-size:clamp(28px,8vw,34px)!important}
 .q-col{flex:1 1 100%!important;gap:16px!important}
+.q-prog{display:none!important}
+.qsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qsteps span{position:relative;height:4px;border-radius:999px;background:#E6D8C2;overflow:hidden}
+.qsteps i{position:absolute;inset:0;border-radius:inherit;background:#6B6C2E;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.qsteps .done i{transform:scaleX(1)}
+.qsteps .cur i{transform:scaleX(.35);background:#8A8B3F}
+.q-done .qsteps i{transform:scaleX(1);background:#6B6C2E}
 .qq{display:none!important}
-.pnl.on .qq.cur{display:flex!important;animation:qin .35s cubic-bezier(.2,.8,.2,1) both}
+.pnl.on .qq.cur{display:flex!important;animation:qin .45s cubic-bezier(.2,.8,.2,1) both}
 .pnl.on .qq.cur.back{animation-name:qinb}
-.qq-label{font-size:18px!important;line-height:1.3}
+.qn-pos{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A7F66}
+.qq-label{font-family:'Fraunces',Georgia,serif;font-size:22px!important;font-weight:700!important;line-height:1.2;margin-bottom:4px}
+.qq-label>span{display:none}
 .qq [role=group]{grid-template-columns:1fr 1fr!important;gap:10px!important}
-.qq [role=group] button{min-height:54px!important;font-size:15px!important;white-space:normal!important}
-.qnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.qnav button{min-height:46px;padding:10px 16px;border-radius:10px;border:none;background:transparent;font:600 15px/1 Inter,system-ui,sans-serif;color:#463F30;cursor:pointer}
-.qnav .qn-next{background:#262A1A;color:#F6ECDD}
-.qnav .qn-back:disabled{opacity:.3;cursor:default}
-.qn-pos{font-size:13px;color:#6E6550}
+.qq [role=group] button{position:relative;min-height:56px!important;font-size:15px!important;white-space:normal!important;border-radius:14px!important;box-shadow:0 1px 0 #E6D8C2,0 6px 16px -12px rgba(38,42,26,.4);transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .15s ease,box-shadow .22s ease}
+.qq [role=group] button:active{transform:scale(.97)}
+.qq [role=group] button[aria-pressed="true"]{box-shadow:0 8px 20px -10px rgba(38,42,26,.6)}
+.qq [role=group] button[aria-pressed="true"]::after{content:'✓';position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:#C9CB6A;color:#262A1A;font-size:11px;line-height:18px;text-align:center;animation:check .25s cubic-bezier(.3,1.4,.5,1) both}
+.pnl.on .qq.cur [role=group] button{animation:optin .4s cubic-bezier(.2,.8,.2,1) both}
+.pnl.on .qq.cur [role=group] button:nth-child(1){animation-delay:.08s}.pnl.on .qq.cur [role=group] button:nth-child(2){animation-delay:.13s}.pnl.on .qq.cur [role=group] button:nth-child(3){animation-delay:.18s}.pnl.on .qq.cur [role=group] button:nth-child(4){animation-delay:.23s}.pnl.on .qq.cur [role=group] button:nth-child(5){animation-delay:.28s}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.qnav button{min-height:48px;padding:12px 18px;border-radius:12px;border:none;background:transparent;font:600 15px/1 Inter,system-ui,sans-serif;color:#463F30;cursor:pointer;transition:background-color .25s ease,color .25s ease,opacity .25s ease,transform .15s ease,box-shadow .25s ease}
+.qnav button:active{transform:scale(.97)}
+.qnav .qn-back:disabled{opacity:0;pointer-events:none}
+.qnav .qn-next{border:1.5px solid #CDBFA6;color:#6E6550}
+.qnav .qn-next.on{border-color:#262A1A;background:#262A1A;color:#F6ECDD;box-shadow:0 10px 22px -12px rgba(38,42,26,.7)}
+.qnav .qn-next span{display:inline-block;transition:transform .2s ease}
+.qnav .qn-next.on span{transform:translateX(2px)}
 .q-letter{display:none!important}
 .q-done .qq,.q-done .qnav{display:none!important}
 .q-done .q-letter{display:flex!important;flex:1 1 100%!important;gap:10px!important}
-.pnl.on .q-done .q-letter{animation:qin .4s cubic-bezier(.2,.8,.2,1) both}
-.q-letter>div:first-child{flex:none!important;padding:18px!important;gap:12px!important}
+.pnl.on .q-done .q-letter>*{animation:letterin .55s cubic-bezier(.2,.8,.2,1) both}
+.pnl.on .q-done .q-letter>*:nth-child(2){animation-delay:.12s}.pnl.on .q-done .q-letter>*:nth-child(3){animation-delay:.2s}.pnl.on .q-done .q-letter>*:nth-child(4){animation-delay:.26s}
+.q-letter>div:first-child{flex:none!important;padding:18px!important;gap:12px!important;border-radius:14px!important}
 .q-letter>div:first-child p{font-size:16px!important;line-height:1.55!important}
-.q-letter>a{padding:15px 20px!important}
+.q-letter>a{padding:15px 20px!important;border-radius:14px!important;box-shadow:0 12px 26px -14px rgba(227,148,72,.9)}
 .qn-edit{display:block;margin:0 auto;min-height:40px;padding:8px 12px;border:none;background:none;color:#5A5C22;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 }
-@media (prefers-reduced-motion: reduce){.gs img{animation:none;transition:none}.pnl.on .qq.cur,.pnl.on .q-done .q-letter{animation:none}}
+@media (prefers-reduced-motion: reduce){.gs img{animation:none;transition:none}.pnl.on .qq.cur,.pnl.on .qq.cur [role=group] button,.pnl.on .q-done .q-letter>*,.qq [role=group] button[aria-pressed="true"]::after{animation:none}.qsteps i,.qnav button,.qq [role=group] button{transition:none}}
+/* Cómo trabajamos en celular: los 4 pasos en una grilla de 2x2 que cabe en una pantalla */
+@media (max-width:720px){
+.proc-wrap{gap:22px!important}
+.proc-title{font-size:clamp(30px,9vw,38px)!important}
+.proc-lead{font-size:15px!important;line-height:1.45!important}
+.proc-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
+.proc-step{padding:14px 12px!important;gap:6px!important;border-top:none!important;border-radius:14px;background:#FFFDF7;box-shadow:0 1px 0 #E6D8C2,0 8px 20px -14px rgba(38,42,26,.35)}
+.proc-step span{font-size:30px!important}
+.proc-step h3{font-size:17px!important;line-height:1.15}
+.proc-step p{font-size:13px!important;line-height:1.4!important}
+}

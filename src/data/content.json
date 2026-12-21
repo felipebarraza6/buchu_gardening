@@ -198,9 +198,11 @@
     "title": "Cuéntanos qué necesitas.",
     "button": "Enviar por WhatsApp",
     "next": "Siguiente",
+    "skip": "Omitir",
     "back": "Atrás",
     "showMessage": "Ver mensaje",
     "stepOf": "de",
+    "questionWord": "Pregunta",
     "edit": "Cambiar respuestas"
   },
   "contact": {
