@@ -78,9 +78,9 @@
 <div class="cheer" role="status" style="position: absolute; left: 50%; top: 30%; translate: -50% -50%; z-index: 5; text-align: center; pointer-events: none; padding: 18px 28px; border-radius: 18px; background: rgba(30,34,20,.78); backdrop-filter: blur(6px); box-shadow: 0 20px 50px rgba(0,0,0,.4)">
 <span style="display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(30px, 3vw, 48px); color: #F6ECDD; text-shadow: 0 4px 24px rgba(0,0,0,.5)">¡Jardín impecable!</span>
 <span style="display: block; margin-top: 6px; font-size: 15px; color: #DEDF94">{{ partySub }}</span>
-<span style="display: flex; gap: 10px; justify-content: center; margin-top: 16px; pointer-events: auto">
-<button sc-camel-on-click="{{ restart }}" style="padding: 11px 18px; border-radius: 10px; border: 1px solid #5A5E40; background: transparent; color: #F6ECDD; font-size: 14px; font-weight: 600; cursor: pointer">↻ Reiniciar jardín</button>
-<button sc-camel-on-click="{{ next }}" style="padding: 11px 18px; border-radius: 10px; border: none; background: #E39448; color: #1E1A12; font-size: 14px; font-weight: 700; cursor: pointer">Seguir →</button>
+<span style="display: flex; gap: 4px; justify-content: center; align-items: center; margin-top: 10px; pointer-events: auto">
+<button class="qbtn" sc-camel-on-click="{{ restart }}">↻ Reiniciar</button>
+<button class="qbtn go" sc-camel-on-click="{{ next }}">Seguir <span aria-hidden="true">→</span></button>
 </span>
 </div>
 </sc-if>
@@ -299,8 +299,8 @@ class Component extends DCLogic {
       if (this.F.stones.some((st) => ((x - st.x) / (st.rx * 1.05)) ** 2 + ((z - st.z) / (st.rz * 1.3)) ** 2 < 1)) this.F.stoneCell[cz * NX + cx] = 1;
     }
     this.F.stoneN = this.F.stoneCell.reduce((a, b) => a + b, 0);
-    this.F.cut.set(this.F.stoneCell); this.F.cutN = this.F.stoneN;
-    this.F.blades = this.F.blades.filter((b) => !this.F.stoneCell[b.cell]);
+    // el pasto crece hasta el borde de cada piedra (no se quita la celda completa)
+    this.F.blades = this.F.blades.filter((b) => !this.F.stones.some((st) => ((b.x - st.x) / st.rx) ** 2 + ((b.z - st.z) / (st.rz * 1.2)) ** 2 < 1));
     this.F.blades.sort((a, b) => b.z - a.z);
     this.F.sprites = [
       { kind: 'round', x: -0.55, z: 0.9, col: '#C3C564', wild: '#58662A', size: 1.6, p: 0 },
@@ -316,7 +316,7 @@ class Component extends DCLogic {
   }
   resetField() {
     const F = this.F; if (!F) return;
-    F.cut.set(F.stoneCell); F.cutN = F.stoneN; F.done = false; F.user = false; F.t0 = performance.now();
+    F.cut.fill(0); F.cutN = 0; F.done = false; F.user = false; F.t0 = performance.now();
     F.mow = { pass: 0, x: -1.15, dir: 1 };
     F.blades.forEach((b) => { b.th = 1; b.h = 0; });
     F.sprites.forEach((s) => { s.p = 0; });
@@ -405,6 +405,17 @@ class Component extends DCLogic {
       for (let k = 0; k <= 12; k++) { const px = G.X(-1 + k / 6, fz); g.fillStyle = k % 2 ? '#6E4219' : '#80552F'; g.fillRect(px - 2.2 * fs - 1, fyy - postH, 4.4 * fs + 2, postH); g.fillStyle = '#9A6A3C'; g.fillRect(px - 2.2 * fs - 1, fyy - postH, 4.4 * fs + 2, 2); }
       g.restore();
     }
+    // mowed stripes on the ground
+    for (let cz = 0; cz < F.NZ; cz++) {
+      const z0 = cz / F.NZ, z1 = (cz + 1) / F.NZ, y0 = G.Y(z1), y1 = G.Y(z0);
+      const stripe = Math.floor(cz / 2) % 2;
+      for (let cx = 0; cx < F.NX; cx++) {
+        if (!F.cut[cz * F.NX + cx]) continue;
+        const xa = -1 + cx / F.NX * 2, xb = -1 + (cx + 1) / F.NX * 2;
+        g.fillStyle = stripe ? '#86B547' : '#9CC655';
+        g.beginPath(); g.moveTo(G.X(xa, z1), y0); g.lineTo(G.X(xb, z1) + 0.6, y0); g.lineTo(G.X(xb, z0) + 0.6, y1 + 0.6); g.lineTo(G.X(xa, z0), y1 + 0.6); g.closePath(); g.fill();
+      }
+    }
     // stones
     const stoneA = Math.max(0, Math.min(1, (ease - 0.25) / 0.4));
     F.stones.forEach((st) => {
@@ -413,17 +424,6 @@ class Component extends DCLogic {
       g.fillStyle = `rgb(${Math.round(196 * st.sh)},${Math.round(186 * st.sh)},${Math.round(164 * st.sh)})`; g.beginPath(); g.ellipse(sx, sy, rx, ry, st.rot * 0.3, 0, 7); g.fill();
       g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.ellipse(sx - rx * 0.25, sy - ry * 0.3, rx * 0.5, ry * 0.4, st.rot * 0.3, 0, 7); g.fill();
     });
-    // mowed stripes on the ground
-    for (let cz = 0; cz < F.NZ; cz++) {
-      const z0 = cz / F.NZ, z1 = (cz + 1) / F.NZ, y0 = G.Y(z1), y1 = G.Y(z0);
-      const stripe = Math.floor(cz / 2) % 2;
-      for (let cx = 0; cx < F.NX; cx++) {
-        if (!F.cut[cz * F.NX + cx] || F.stoneCell[cz * F.NX + cx]) continue;
-        const xa = -1 + cx / F.NX * 2, xb = -1 + (cx + 1) / F.NX * 2;
-        g.fillStyle = stripe ? '#86B547' : '#9CC655';
-        g.beginPath(); g.moveTo(G.X(xa, z1), y0); g.lineTo(G.X(xb, z1) + 0.6, y0); g.lineTo(G.X(xb, z0) + 0.6, y1 + 0.6); g.lineTo(G.X(xa, z0), y1 + 0.6); g.closePath(); g.fill();
-      }
-    }
     // sprites sorted with blades
     const sprites = F.sprites.slice();
     const mz = F.mow.z;
