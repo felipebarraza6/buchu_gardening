@@ -17,7 +17,7 @@
 <div ref="{{ rootRef }}" sc-camel-tab-index="-1" sc-camel-on-key-down="{{ onKey }}" sc-camel-on-touch-start="{{ onTouchStart }}" sc-camel-on-touch-end="{{ onTouchEnd }}" class="app {{ themeCls }}" style="position: relative; overflow: hidden; outline: none; font-family: Inter, system-ui, sans-serif; background-color: {{ rootBg }}; transition: background-color .5s ease" data-canvas-width="1440" data-canvas-height="900" data-document-role="page" data-label="Landing Buchu">
 
 <!-- BARRA SUPERIOR FIJA -->
-<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 50">
+<header class="hdr" style="position: absolute; top: 0; left: 0; right: 0; z-index: 50">
 <nav class="topbar" style="max-width: 1400px; margin: 0 auto; padding: 18px clamp(24px, 4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <button sc-camel-on-click="{{ goHome }}" aria-label="Servicios de jardinería Buchu, inicio" style="display: flex; align-items: center; gap: 12px; background: none; border: none; padding: 6px 0; cursor: pointer; color: {{ fg }}">
 <svg class="logo" width="44" height="44" sc-camel-view-box="0 0 48 48" aria-hidden="true">
