@@ -138,7 +138,7 @@
 
 <!-- 3 · TRABAJOS -->
 <section id="trabajos" class="pnl tx-d {{ p3 }}" aria-hidden="{{ h3 }}" style="background-color: #262A1A; color: #F6ECDD">
-<div class="wrap" style="gap: 22px">
+<div class="wrap works-wrap" style="gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
 <div>
 <span class="in" style="font-size: 14px; color: #B7B394">%%works.kicker%%</span>
@@ -158,21 +158,30 @@
 </button>
 </sc-for>
 </div>
+<div class="gal-m {{ galCls }}" aria-label="Fotos de trabajos">
+<sc-for list="{{ galSlots }}" as="g" hint-placeholder-count="5">
+<button class="gs {{ g.cls }}" sc-camel-on-click="{{ g.open }}" aria-label="Ampliar: {{ g.alt }}">
+<sc-for list="{{ g.imgs }}" as="gi" hint-placeholder-count="2">
+<img src="{{ gi.src }}" alt="" loading="lazy" decoding="async" style="opacity: {{ gi.op }}">
+</sc-for>
+</button>
+</sc-for>
+</div>
 </div>
 </section>
 
 <!-- 4 · COTIZA -->
 <section id="cotiza" class="pnl tx-c {{ p4 }}" aria-hidden="{{ h4 }}" style="background-color: #F6ECDD; color: #262A1A">
-<div class="wrap" style="flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: stretch; align-content: center">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="wrap q-wrap {{ qWrapCls }}" style="flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: stretch; align-content: center">
+<div class="q-col" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <div>
 <span class="in" style="font-size: 14px; color: #6E6550">%%quote.kicker%%</span>
 <h2 class="in d1" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%quote.title%%</h2>
 </div>
 <div class="in d2" style="height: 2px; background: #E6D8C2; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{ progress }}; background: #6B6C2E; transition: width .3s ease"></div></div>
 <sc-for list="{{ questions }}" as="q" hint-placeholder-count="3">
-<div class="in d3" style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 600; font-size: 16px"><span style="color: #6B6C2E">{{ q.n }}</span> {{ q.label }}</span>
+<div class="in d3 qq {{ q.cls }}" style="display: flex; flex-direction: column; gap: 10px">
+<span class="qq-label" style="font-weight: 600; font-size: 16px"><span style="color: #6B6C2E">{{ q.n }}</span> {{ q.label }}</span>
 <div role="group" aria-label="{{ q.label }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 8px">
 <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="4">
 <button sc-camel-on-click="{{ o.pick }}" aria-pressed="{{ o.on }}" style="padding: 11px 8px; min-height: 46px; border-radius: 10px; border: 1px solid {{ o.ring }}; background: {{ o.bg }}; color: {{ o.fg }}; font-weight: 600; font-size: 14px; white-space: nowrap; cursor: pointer; text-align: center">{{ o.label }}</button>
@@ -180,8 +189,13 @@
 </div>
 </div>
 </sc-for>
+<div class="qnav">
+<button class="qn-back" sc-camel-on-click="{{ qBack }}" disabled="{{ qBackOff }}">← %%quote.back%%</button>
+<span class="qn-pos" aria-live="polite">{{ qPos }}</span>
+<button class="qn-next" sc-camel-on-click="{{ qNext }}">{{ qNextLabel }} →</button>
 </div>
-<div class="in d4" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+</div>
+<div class="in d4 q-letter" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="flex: 1; position: relative; background: #FFFDF7; border-radius: 6px; padding: clamp(28px, 3vw, 44px); box-shadow: 0 1px 0 #E6D8C2, 0 18px 40px -18px rgba(38,42,26,.35), 0 2px 6px rgba(38,42,26,.08); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: #6E6550; border-bottom: 1px solid #E6D8C2; padding-bottom: 14px; background: #FFFDF7">
 <span>Para: %%company.name%%</span><span>%%company.phoneLabel%%</span>
@@ -190,6 +204,7 @@
 </div>
 <a href="{{ waHref }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 24px; background: #E39448; color: #1E1A12; text-decoration: none; font-weight: 700; border-radius: 12px; font-size: 16px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1E1A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>%%quote.button%%</a>
 <p style="margin: 0; text-align: center; font-size: 14px; color: #6E6550">¿Prefieres Facebook? <a href="%%company.facebookUrl%%" target="_blank" rel="noopener" style="color: #5A5C22; text-underline-offset: 4px">Escríbenos ahí</a></p>
+<button class="qn-edit" sc-camel-on-click="{{ qEdit }}">%%quote.edit%%</button>
 </div>
 </div>
 </section>

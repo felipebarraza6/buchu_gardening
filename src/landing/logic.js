@@ -1,7 +1,7 @@
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { cur: 0, tgt: 0, party: false, partyUser: false, pct: 0, ph: 'idle', dir: 1, ap: 0, pause: 0, mowed: {}, svc: 0, filter: 'todos', lb: -1, need: [], tipo: -1, size: -1, freq: -1, copied: false };
+    this.state = { cur: 0, tgt: 0, party: false, partyUser: false, pct: 0, ph: 'idle', dir: 1, ap: 0, pause: 0, mowed: {}, svc: 0, filter: 'todos', lb: -1, need: [], tipo: -1, size: -1, freq: -1, copied: false, gtick: 0, qstep: 0, qdir: 1 };
     this.N = 6;
     this.lock = false;
     this.onWheel = (e) => {
@@ -24,7 +24,14 @@ class Component extends DCLogic {
     if (this.root) this.root.addEventListener('wheel', this.onWheel, { passive: false });
     this.initField();
     this.raf = requestAnimationFrame((t) => this.frame(t));
+    // galería en celular: cada pocos segundos cambia una de las fotos del mosaico
+    this.gint = setInterval(() => {
+      const st = this.state;
+      if (st.cur !== 3 || st.lb >= 0 || this.reduced() || !this.isPhone() || (typeof document !== 'undefined' && document.hidden)) return;
+      this.setState({ gtick: st.gtick + 1 });
+    }, 2800);
   }
+  isPhone() { try { return window.matchMedia('(max-width: 720px)').matches; } catch (e) { return false; } }
   finish(byUser) {
     if (this.state.party) return;
     this.setState({ party: true, partyUser: !!byUser });
@@ -285,7 +292,7 @@ class Component extends DCLogic {
     }
     g.restore();
   }
-  componentWillUnmount() { if (this.root) this.root.removeEventListener('wheel', this.onWheel); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { if (this.root) this.root.removeEventListener('wheel', this.onWheel); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.qt); clearInterval(this.gint); cancelAnimationFrame(this.raf); }
   go(i) {
     if (this.lock || i < 0 || i >= this.N || i === this.state.cur) return;
     const dir = i > this.state.cur ? 1 : -1;
@@ -361,6 +368,20 @@ class Component extends DCLogic {
     const fi = F.findIndex(([id]) => id === st.filter);
     const lbOpen = st.lb >= 0 && st.lb < vis.length;
     const lb = lbOpen ? P[vis[st.lb]] : (P[0] || { alt: '' });
+    // galería en celular: mosaico de hasta 5 fotos que cambian de a una, sin scroll
+    const nS = Math.min(5, vis.length);
+    const galSlots = [];
+    for (let k = 0; k < nS; k++) {
+      const cand = vis.map((i, j) => j).filter((j) => j % nS === k);
+      const c = st.gtick > k ? Math.floor((st.gtick - k - 1) / nS) + 1 : 0;
+      const shownJ = cand[c % cand.length];
+      galSlots.push({
+        cls: 's' + k, alt: P[vis[shownJ]].alt,
+        imgs: cand.map((j) => ({ src: P[vis[j]].src, op: j === shownJ ? 1 : 0 })),
+        open: () => this.setState({ lb: shownJ })
+      });
+    }
+    const galCls = 'g' + nS;
     const lbImgs = vis.map((i, j) => ({ src: P[i].src, alt: P[i].alt, op: j === st.lb ? 1 : 0, sc: j === st.lb ? 1 : 0.97 }));
 
     // cotizador
@@ -371,12 +392,16 @@ class Component extends DCLogic {
       { key: 'freq', label: '¿Cada cuánto?', opts: ['Una vez', 'Cada 15 días', 'Una vez al mes'] }
     ];
     const questions = Qs.map((q, qi) => ({
-      n: '0' + (qi + 1), label: q.label,
+      n: '0' + (qi + 1), label: q.label, cls: qi === st.qstep ? (st.qdir < 0 ? 'cur back' : 'cur') : '',
       opts: q.opts.map((label, i) => {
         const on = q.multi ? st.need.includes(i) : st[q.key] === i;
         const pick = q.multi
           ? () => this.setState({ need: on ? st.need.filter((x) => x !== i) : st.need.concat(i).sort() })
-          : () => this.setState({ [q.key]: on ? -1 : i });
+          : () => {
+            this.setState({ [q.key]: on ? -1 : i });
+            // en celular, al elegir una opción pasa sola a la siguiente pregunta
+            if (!on && this.isPhone()) { clearTimeout(this.qt); this.qt = setTimeout(() => { if (this.state.qstep === qi) this.setState({ qstep: qi + 1, qdir: 1 }); }, 420); }
+          };
         return { label, on, bg: on ? '#262A1A' : '#FFFFFF', fg: on ? '#F6ECDD' : '#262A1A', ring: on ? '#262A1A' : '#DCCDB4', pick };
       })
     }));
@@ -394,6 +419,8 @@ class Component extends DCLogic {
     if (freq) parts.push(freq + '.');
     parts.push('¿Me podrían dar un valor y decirme qué días tienen disponibles? ¡Gracias!');
     const quote = parts.join(' ');
+    const UI = D.ui || { next: 'Siguiente', showMessage: 'Ver mensaje', of: 'de' };
+    const qGo = (n) => { clearTimeout(this.qt); this.setState({ qstep: Math.max(0, Math.min(Qs.length, n)), qdir: n < st.qstep ? -1 : 1 }); };
 
 
     return {
@@ -449,7 +476,13 @@ class Component extends DCLogic {
       lbClose: () => this.setState({ lb: -1 }),
       lbPrev: () => this.setState({ lb: (st.lb - 1 + vis.length) % vis.length }),
       lbNext: () => this.setState({ lb: (st.lb + 1) % vis.length }),
-      waHref: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(quote), questions, progress: Math.round((done / 4) * 100) + '%', quote
+      waHref: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(quote), questions, progress: Math.round((done / 4) * 100) + '%', quote,
+      galSlots, galCls,
+      qWrapCls: st.qstep >= Qs.length ? 'q-done' : '',
+      qPos: Math.min(st.qstep + 1, Qs.length) + ' ' + UI.of + ' ' + Qs.length,
+      qNextLabel: st.qstep >= Qs.length - 1 ? UI.showMessage : UI.next,
+      qBackOff: st.qstep <= 0,
+      qBack: () => qGo(st.qstep - 1), qNext: () => qGo(st.qstep + 1), qEdit: () => qGo(0)
     };
   }
 }

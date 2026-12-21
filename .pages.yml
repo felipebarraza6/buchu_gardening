@@ -222,6 +222,21 @@ content:
           - name: button
             label: Botón de WhatsApp
             type: string
+          - name: next
+            label: "Celular: botón siguiente pregunta"
+            type: string
+          - name: back
+            label: "Celular: botón volver"
+            type: string
+          - name: showMessage
+            label: "Celular: botón en la última pregunta"
+            type: string
+          - name: stepOf
+            label: "Celular: palabra entre números (1 de 4)"
+            type: string
+          - name: edit
+            label: "Celular: botón para cambiar respuestas"
+            type: string
 
       - name: contact
         label: Cierre y contacto

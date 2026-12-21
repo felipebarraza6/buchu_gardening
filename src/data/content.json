@@ -196,7 +196,12 @@
   "quote": {
     "kicker": "Cotiza",
     "title": "Cuéntanos qué necesitas.",
-    "button": "Enviar por WhatsApp"
+    "button": "Enviar por WhatsApp",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "showMessage": "Ver mensaje",
+    "stepOf": "de",
+    "edit": "Cambiar respuestas"
   },
   "contact": {
     "line1": "¿Pasto alto?",
