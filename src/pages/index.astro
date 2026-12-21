@@ -1,0 +1,36 @@
+---
+// Landing de Servicios de jardinería Buchu.
+// La página la monta dc-runtime (React) a partir de dos piezas:
+//   - src/landing/template.html: el HTML de la página, con valores {{ ... }}
+//   - src/landing/logic.js: la clase Component que calcula esos valores
+// Se insertan tal cual con set:html para que Astro no interprete las llaves.
+import template from '../landing/template.html?raw';
+import logic from '../landing/logic.js?raw';
+
+const title = 'Buchu Jardinería';
+const description = 'Servicios de jardinería Buchu: corte de pasto, poda, desmalezado y mantención de jardines y parcelas en Cobquecura, Buchupureo y alrededores.';
+const props = JSON.stringify({ $preview: { width: 1440, height: 900 } });
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#262A1A">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+<script is:inline src="js/resources.js"></script>
+<script is:inline src="js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc set:html={template}></x-dc>
+<script is:inline type="text/x-dc" data-dc-script="" data-props={props} set:html={logic}></script>
+</body>
+</html>

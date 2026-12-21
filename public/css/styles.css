@@ -55,7 +55,7 @@ button:active{transform:scale(.97)}
 .dot{transition:transform .3s ease,background-color .3s ease,border-color .4s ease}
 .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
 .w2{grid-column:span 2}.h2{grid-row:span 2}
-@media (max-width:720px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.w2,.h2{grid-column:auto;grid-row:auto}.navx{display:none}.dots{display:none}.dio{height:340px}}
+@media (max-width:720px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.w2,.h2{grid-column:auto;grid-row:auto}.navx{display:none}.dots{display:none}}
 @media (prefers-reduced-motion: reduce){.cp,.lf,.cheer,.gsway,.pnl.on .dio,.pnl.on .board,.pnl.on .tile,.pnl.on .soil,.pnl.on .soil2,.pnl.on .plant,.pnl.on .in,.sway,.bob{animation:none}.tile,.board,.fade,.row,.acc,.ico,.card,.card img,.ind,.lbimg,button,.navlink,.dot,.qbtn span{transition:none}button:active{transform:none}}
 .qbtn{min-height:40px;padding:8px 12px;border:none;border-radius:8px;background:transparent;font:500 14px/1 Inter,system-ui,sans-serif;white-space:nowrap;color:#B7B394;cursor:pointer;transition:background-color .2s ease,color .2s ease}.qbtn.go{color:#E39448;font-weight:600}.qbtn:focus-visible{outline:2px solid #C9CB6A;outline-offset:2px}.qbtn span{display:inline-block;transition:transform .2s ease}@media (hover:hover){.qbtn:hover{background:rgba(246,236,221,.08);color:#F6ECDD}.qbtn:hover span{transform:translateX(3px)}}
 /* alto real de la pantalla en celulares (evita que la barra del navegador tape el borde inferior) */
@@ -85,4 +85,23 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .counter{padding:6px 10px;border-radius:999px;background:rgba(38,42,26,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);bottom:calc(12px + env(safe-area-inset-bottom))!important}
 .app.light .counter{background:rgba(246,236,221,.9)}
 .pnl{scroll-padding-top:72px}
+}
+/* Celular: la portada cabe entera en la pantalla, sin scroll; el jardín ocupa el alto que queda */
+@media (max-width:720px){
+.hero{overflow:hidden}
+.hero-wrap{height:100%;min-height:0!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;align-content:stretch!important;justify-content:flex-start!important;gap:14px!important;padding-top:76px!important;padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}
+.hero-text{flex:none!important;gap:10px!important}
+.hero-eyebrow{font-size:11px!important;letter-spacing:3px!important}
+.hero-title{font-size:clamp(30px,9vw,40px)!important;line-height:1!important}
+.hero-lead{font-size:15px!important;line-height:1.45!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero-cta{gap:4px!important}
+.hero-cta button:first-child{padding:12px 20px!important;font-size:15px!important}
+.hero-cta button:last-child{padding:12px 8px!important;font-size:15px!important}
+.hero-art{flex:1 1 auto!important;min-height:0;gap:0!important}
+.hero .dio{height:100%!important;min-height:160px}
+.hero-pct{font-size:26px!important}
+}
+@media (max-width:720px) and (max-height:640px){
+.hero-lead{-webkit-line-clamp:2}
+.hero-title{font-size:30px!important}
 }
