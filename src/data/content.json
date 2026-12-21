@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Buchu Jardinería",
+    "description": "Servicios de jardinería Buchu: corte de pasto, poda, desmalezado y mantención de jardines y parcelas en Cobquecura, Buchupureo y alrededores."
+  },
+  "company": {
+    "name": "Servicios de jardinería Buchu",
+    "shortName": "Buchu",
+    "whatsapp": "+56989654244",
+    "phoneLabel": "+56 9 8965 4244",
+    "area": "Cobquecura · Buchupureo",
+    "mapsQuery": "Cobquecura, Chile",
+    "region": "Cobquecura, Región de Ñuble",
+    "facebookUrl": "https://www.facebook.com/people/Servicios-de-jardiner%C3%ADa-Buchu/100063702815987/",
+    "facebookLabel": "Facebook · 123 seguidores",
+    "hours": "Todos los días"
+  },
+  "hero": {
+    "eyebrow": "Cobquecura · Buchupureo",
+    "line1": "Pasto corto.",
+    "line2": "Bordes limpios.",
+    "line3": "Cero estrés.",
+    "lead": "Poda de árboles, corte de pasto y mantención de jardines en Cobquecura, Buchupureo y alrededores. Llegamos con equipo propio y dejamos todo limpio.",
+    "primaryCta": "Cotizar visita",
+    "secondaryCta": "Ver trabajos"
+  },
+  "services": {
+    "kicker": "Servicios",
+    "title": "Todo lo que tu jardín necesita, en una sola visita.",
+    "items": [
+      { "name": "Corte de pasto", "image": "/images/trabajos/parcela-con-frutales.webp", "text": "Cortadora con bolsa recolectora: césped parejo, en franjas y sin pasto suelto. Rastrillamos y nos llevamos lo cortado.", "points": ["Altura según estación", "Franjas prolijas", "Pasto recolectado"] },
+      { "name": "Orillado y bordes", "image": "/images/trabajos/cesped-junto-a-piscina.webp", "text": "La orilladora llega donde la cortadora no entra: senderos, piscinas, cercos y maceteros.", "points": ["Senderos y terrazas", "Contorno de árboles", "Terminación limpia"] },
+      { "name": "Desmalezado", "image": "/images/trabajos/camino-desmalezado.webp", "text": "Recuperamos caminos y terrenos con pasto alto o maleza, ideal antes del verano.", "points": ["Pasto alto", "Caminos interiores", "Parcelas y sitios"] },
+      { "name": "Mantención de jardines", "image": "/images/trabajos/patio-cortado.webp", "text": "Orden y mantenimiento general, con visitas programadas para que tu jardín esté siempre bien, incluso cuando no estás en la casa.", "points": ["Quincenal o mensual", "Mismo equipo", "Aviso previo"] },
+      { "name": "Poda de árboles", "image": "/images/trabajos/jardin-vista-al-valle.webp", "text": "Podamos árboles y arbustos para darles forma, despejar caminos y dejar entrar la luz.", "points": ["Árboles y arbustos", "Formación y limpieza", "Retiro de ramas"] }
+    ]
+  },
+  "process": {
+    "title": "Cómo trabajamos",
+    "lead": "Simple y sin sorpresas: sabes qué se hace, cuándo y cuánto cuesta antes de que lleguemos.",
+    "steps": [
+      { "title": "Nos escribes", "text": "Cuéntanos el lugar y el tamaño. Una foto del jardín ayuda mucho." },
+      { "title": "Te cotizamos", "text": "Precio claro y fecha de visita. Si es mantención, acordamos la frecuencia." },
+      { "title": "Cortamos y orillamos", "text": "Llegamos con cortadora, orilladora y herramientas. No necesitas prestar nada." },
+      { "title": "Dejamos todo limpio", "text": "Rastrillamos, barremos senderos y nos llevamos el pasto cortado." }
+    ]
+  },
+  "works": {
+    "kicker": "Trabajos reales",
+    "title": "Del mar al campo.",
+    "photos": [
+      { "image": "/images/trabajos/jardin-vista-al-mar.webp", "alt": "Jardín con vista al mar", "tags": ["costa", "casas"], "size": "grande" },
+      { "image": "/images/trabajos/corte-frente-a-la-playa.webp", "alt": "Corte frente a la playa", "tags": ["costa"], "size": "normal" },
+      { "image": "/images/trabajos/parcela-con-frutales.webp", "alt": "Parcela con frutales", "tags": ["campo"], "size": "normal" },
+      { "image": "/images/trabajos/camino-desmalezado.webp", "alt": "Camino desmalezado", "tags": ["campo"], "size": "alta" },
+      { "image": "/images/trabajos/cesped-junto-a-piscina.webp", "alt": "Césped junto a piscina", "tags": ["costa", "casas"], "size": "normal" },
+      { "image": "/images/trabajos/sendero-costa.webp", "alt": "Sendero despejado en la costa", "tags": ["costa"], "size": "ancha" },
+      { "image": "/images/trabajos/jardin-vista-al-valle.webp", "alt": "Jardín con vista al valle", "tags": ["casas"], "size": "normal" },
+      { "image": "/images/trabajos/terreno-parcela.webp", "alt": "Terreno de parcela listo", "tags": ["campo"], "size": "ancha" },
+      { "image": "/images/trabajos/patio-cortado.webp", "alt": "Patio cortado y ordenado", "tags": ["casas"], "size": "normal" },
+      { "image": "/images/trabajos/terreno-vista-al-mar.webp", "alt": "Terreno con vista al mar", "tags": ["costa"], "size": "normal" }
+    ]
+  },
+  "quote": {
+    "kicker": "Cotiza",
+    "title": "Cuéntanos qué necesitas.",
+    "button": "Enviar por WhatsApp"
+  },
+  "contact": {
+    "line1": "¿Pasto alto?",
+    "line2": "Lo resolvemos.",
+    "whatsappCta": "Escríbenos al WhatsApp →",
+    "quoteCta": "Armar cotización"
+  }
+}

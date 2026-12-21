@@ -1,0 +1,231 @@
+media:
+  - name: trabajos
+    label: Fotos de trabajos
+    input: public/images/trabajos
+    output: /images/trabajos
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: siteContent
+    label: Contenido del sitio
+    type: file
+    path: src/data/content.json
+    fields:
+      - name: seo
+        label: SEO y metadatos
+        type: object
+        fields:
+          - name: title
+            label: Título de la pestaña
+            type: string
+            required: true
+          - name: description
+            label: Descripción para Google y redes
+            type: text
+
+      - name: company
+        label: Datos de contacto
+        type: object
+        fields:
+          - name: name
+            label: Nombre del negocio
+            type: string
+            required: true
+          - name: shortName
+            label: Nombre corto
+            type: string
+          - name: whatsapp
+            label: WhatsApp
+            type: string
+            required: true
+            description: Formato internacional, por ejemplo +56989654244. Se usa en todos los botones de WhatsApp.
+          - name: phoneLabel
+            label: Teléfono como se muestra
+            type: string
+          - name: area
+            label: Zona donde trabajan
+            type: string
+          - name: mapsQuery
+            label: Búsqueda en Google Maps
+            type: string
+            description: Lo que se busca al tocar "Dónde trabajamos", por ejemplo Cobquecura, Chile
+          - name: region
+            label: Ubicación en el pie de página
+            type: string
+          - name: facebookUrl
+            label: Enlace de Facebook
+            type: string
+          - name: facebookLabel
+            label: Texto de Facebook
+            type: string
+          - name: hours
+            label: Horario
+            type: string
+
+      - name: hero
+        label: Portada
+        type: object
+        fields:
+          - name: eyebrow
+            label: Antetítulo
+            type: string
+          - name: line1
+            label: Título, línea 1
+            type: string
+          - name: line2
+            label: Título, línea 2
+            type: string
+          - name: line3
+            label: Título, línea 3 (en verde)
+            type: string
+          - name: lead
+            label: Texto de apoyo
+            type: text
+            description: En celular se muestran unas 3 líneas, así que conviene que sea corto.
+          - name: primaryCta
+            label: Botón principal
+            type: string
+          - name: secondaryCta
+            label: Botón ver trabajos
+            type: string
+
+      - name: services
+        label: Servicios
+        type: object
+        fields:
+          - name: kicker
+            label: Antetítulo
+            type: string
+          - name: title
+            label: Título
+            type: string
+          - name: items
+            label: Servicios
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Nombre
+                type: string
+                required: true
+              - name: image
+                label: Foto
+                type: image
+                required: true
+                options:
+                  media: trabajos
+              - name: text
+                label: Descripción
+                type: text
+              - name: points
+                label: Puntos destacados
+                type: string
+                list: true
+
+      - name: process
+        label: Cómo trabajamos
+        type: object
+        fields:
+          - name: title
+            label: Título
+            type: string
+          - name: lead
+            label: Bajada
+            type: text
+          - name: steps
+            label: Pasos
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: text
+                label: Texto
+                type: text
+
+      - name: works
+        label: Trabajos
+        type: object
+        fields:
+          - name: kicker
+            label: Antetítulo
+            type: string
+          - name: title
+            label: Título
+            type: string
+          - name: photos
+            label: Fotos de la galería
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Foto
+                type: image
+                required: true
+                options:
+                  media: trabajos
+              - name: alt
+                label: Descripción de la foto
+                type: string
+                required: true
+              - name: tags
+                label: Filtros donde aparece
+                type: select
+                options:
+                  multiple: true
+                  values:
+                    - value: costa
+                      label: Costa
+                    - value: campo
+                      label: Campo
+                    - value: casas
+                      label: Casas
+              - name: size
+                label: Tamaño en la galería
+                type: select
+                options:
+                  values:
+                    - value: normal
+                      label: Normal
+                    - value: ancha
+                      label: Ancha
+                    - value: alta
+                      label: Alta
+                    - value: grande
+                      label: Grande
+
+      - name: quote
+        label: Cotización
+        type: object
+        fields:
+          - name: kicker
+            label: Antetítulo
+            type: string
+          - name: title
+            label: Título
+            type: string
+          - name: button
+            label: Botón de WhatsApp
+            type: string
+
+      - name: contact
+        label: Cierre y contacto
+        type: object
+        fields:
+          - name: line1
+            label: Título, línea 1
+            type: string
+          - name: line2
+            label: Título, línea 2 (en verde)
+            type: string
+          - name: whatsappCta
+            label: Botón WhatsApp
+            type: string
+          - name: quoteCta
+            label: Botón cotización
+            type: string

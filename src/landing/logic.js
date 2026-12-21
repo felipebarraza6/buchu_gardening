@@ -302,19 +302,10 @@ class Component extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const B = 'assets/fotos/';
-    const P = [
-      { src: B + 'jardin-vista-al-mar.webp', alt: 'Jardín con vista al mar', tags: ['costa', 'casas'], cls: 'w2 h2' },
-      { src: B + 'corte-frente-a-la-playa.webp', alt: 'Corte frente a la playa', tags: ['costa'], cls: '' },
-      { src: B + 'parcela-con-frutales.webp', alt: 'Parcela con frutales', tags: ['campo'], cls: '' },
-      { src: B + 'camino-desmalezado.webp', alt: 'Camino desmalezado', tags: ['campo'], cls: 'h2' },
-      { src: B + 'cesped-junto-a-piscina.webp', alt: 'Césped junto a piscina', tags: ['costa', 'casas'], cls: '' },
-      { src: B + 'sendero-costa.webp', alt: 'Sendero despejado en la costa', tags: ['costa'], cls: 'w2' },
-      { src: B + 'jardin-vista-al-valle.webp', alt: 'Jardín con vista al valle', tags: ['casas'], cls: '' },
-      { src: B + 'terreno-parcela.webp', alt: 'Terreno de parcela listo', tags: ['campo'], cls: 'w2' },
-      { src: B + 'patio-cortado.webp', alt: 'Patio cortado y ordenado', tags: ['casas'], cls: '' },
-      { src: B + 'terreno-vista-al-mar.webp', alt: 'Terreno con vista al mar', tags: ['costa'], cls: '' }
-    ];
+    // contenido editable (src/data/content.json, lo inyecta index.astro en window.__BUCHU__)
+    const D = window.__BUCHU__ || { photos: [], services: [], steps: [], whatsapp: '' };
+    const SIZE = { normal: '', ancha: 'w2', alta: 'h2', grande: 'w2 h2' };
+    const P = D.photos.map((p) => ({ src: p.src, alt: p.alt, tags: p.tags || [], cls: SIZE[p.size] || '' }));
 
     // escenas
     const names = ['Inicio', 'Servicios', 'Cómo trabajamos', 'Trabajos', 'Cotiza', 'Contacto'];
@@ -341,18 +332,12 @@ class Component extends DCLogic {
 
     const isTouch = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches;
     // servicios
-    const S = [
-      { name: 'Corte de pasto', img: 2, text: 'Cortadora con bolsa recolectora: césped parejo, en franjas y sin pasto suelto. Rastrillamos y nos llevamos lo cortado.', items: ['Altura según estación', 'Franjas prolijas', 'Pasto recolectado'] },
-      { name: 'Orillado y bordes', img: 4, text: 'La orilladora llega donde la cortadora no entra: senderos, piscinas, cercos y maceteros.', items: ['Senderos y terrazas', 'Contorno de árboles', 'Terminación limpia'] },
-      { name: 'Desmalezado', img: 3, text: 'Recuperamos caminos y terrenos con pasto alto o maleza, ideal antes del verano.', items: ['Pasto alto', 'Caminos interiores', 'Parcelas y sitios'] },
-      { name: 'Mantención de jardines', img: 8, text: 'Orden y mantenimiento general, con visitas programadas para que tu jardín esté siempre bien, incluso cuando no estás en la casa.', items: ['Quincenal o mensual', 'Mismo equipo', 'Aviso previo'] },
-      { name: 'Poda de árboles', img: 6, text: 'Podamos árboles y arbustos para darles forma, despejar caminos y dejar entrar la luz.', items: ['Árboles y arbustos', 'Formación y limpieza', 'Retiro de ramas'] }
-    ];
+    const S = D.services.map((v) => ({ name: v.name, src: v.src, text: v.text, items: v.points || [] }));
     const svcs = S.map((s, i) => {
       const on = i === st.svc;
       return { ...s, itemsTxt: s.items.join(' · '), num: '0' + (i + 1), on, rot: on ? 45 : 0, rows: on ? '1fr' : '0fr', pick: () => this.setState({ svc: i }) };
     });
-    const svcImgs = S.map((s, i) => ({ src: P[s.img].src, alt: P[s.img].alt, op: i === st.svc ? 1 : 0 }));
+    const svcImgs = S.map((s, i) => ({ src: s.src, alt: s.name, op: i === st.svc ? 1 : 0 }));
 
     // galería
     const F = [['todos', 'Todos'], ['costa', 'Costa'], ['campo', 'Campo'], ['casas', 'Casas']];
@@ -371,7 +356,7 @@ class Component extends DCLogic {
     });
     const fi = F.findIndex(([id]) => id === st.filter);
     const lbOpen = st.lb >= 0 && st.lb < vis.length;
-    const lb = lbOpen ? P[vis[st.lb]] : P[0];
+    const lb = lbOpen ? P[vis[st.lb]] : (P[0] || { alt: '' });
     const lbImgs = vis.map((i, j) => ({ src: P[i].src, alt: P[i].alt, op: j === st.lb ? 1 : 0, sc: j === st.lb ? 1 : 0.97 }));
 
     // cotizador
@@ -454,12 +439,13 @@ class Component extends DCLogic {
       cvMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); if (this.F) this.F.mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; },
       cvLeave: () => { if (this.F) this.F.mouse = null; },
       party: st.party, pct: st.pct, partySub: st.partyUser ? 'Lo hiciste tú. La próxima vez, déjanoslo a nosotros.' : 'Así queda tu jardín con Buchu.',
-      svcs, svcImgs, svcCaption: S[st.svc].name,
+      svcs, svcImgs, svcCaption: S[st.svc] ? S[st.svc].name : '',
+      steps: D.steps.map((x, i) => ({ n: (i < 9 ? '0' : '') + (i + 1), title: x.title, text: x.text, d: 'd' + Math.min(i + 2, 5) })),
       filters, photos, indLeft: (fi * 25) + '%', lbOpen, lb, lbImgs, lbPos: (st.lb + 1) + ' / ' + vis.length,
       lbClose: () => this.setState({ lb: -1 }),
       lbPrev: () => this.setState({ lb: (st.lb - 1 + vis.length) % vis.length }),
       lbNext: () => this.setState({ lb: (st.lb + 1) % vis.length }),
-      waHref: 'https://wa.me/56989654244?text=' + encodeURIComponent(quote), questions, progress: Math.round((done / 4) * 100) + '%', quote
+      waHref: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(quote), questions, progress: Math.round((done / 4) * 100) + '%', quote
     };
   }
 }

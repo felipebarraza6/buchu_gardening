@@ -6,7 +6,7 @@
 <!-- BARRA SUPERIOR FIJA -->
 <header class="hdr" style="position: absolute; top: 0; left: 0; right: 0; z-index: 50">
 <nav class="topbar" style="max-width: 1400px; margin: 0 auto; padding: 18px clamp(24px, 4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<button sc-camel-on-click="{{ goHome }}" aria-label="Servicios de jardinería Buchu, inicio" style="display: flex; align-items: center; gap: 12px; background: none; border: none; padding: 6px 0; cursor: pointer; color: {{ fg }}">
+<button sc-camel-on-click="{{ goHome }}" aria-label="%%company.name%%, inicio" style="display: flex; align-items: center; gap: 12px; background: none; border: none; padding: 6px 0; cursor: pointer; color: {{ fg }}">
 <svg class="logo" width="44" height="44" sc-camel-view-box="0 0 48 48" aria-hidden="true">
 <ellipse cx="13" cy="19" rx="9" ry="12" fill="#C3C564"></ellipse>
 <ellipse cx="35" cy="19" rx="9" ry="12" fill="#8A8B3F"></ellipse>
@@ -44,12 +44,12 @@
 <section id="inicio" class="pnl hero tx-d {{ p0 }}" aria-hidden="{{ h0 }}" style="background-color: #262A1A; color: #F6ECDD">
 <div class="wrap hero-wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: clamp(40px, 6vw, 120px)">
 <div class="hero-text" style="flex: 1.1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: clamp(22px, 2.2vw, 34px)">
-<span class="in hero-eyebrow" style="font-family: 'Fraunces', Georgia, serif; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #E39448">Cobquecura · Buchupureo</span>
-<h1 class="hero-title" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(44px, 5.4vw, 104px); line-height: 0.95; letter-spacing: -0.03em"><span class="in d1" style="display: block">Pasto corto.</span><span class="in d2" style="display: block">Bordes limpios.</span><span class="in d3" style="display: block; color: #C9CB6A">Cero estrés.</span></h1>
-<p class="in d4 hero-lead" style="margin: 0; font-size: clamp(17px, 1.2vw, 21px); line-height: 1.6; color: #DCD6C0; max-width: 520px">Poda de árboles, corte de pasto y mantención de jardines en Cobquecura, Buchupureo y alrededores. Llegamos con equipo propio y dejamos todo limpio.</p>
+<span class="in hero-eyebrow" style="font-family: 'Fraunces', Georgia, serif; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #E39448">%%hero.eyebrow%%</span>
+<h1 class="hero-title" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(44px, 5.4vw, 104px); line-height: 0.95; letter-spacing: -0.03em"><span class="in d1" style="display: block">%%hero.line1%%</span><span class="in d2" style="display: block">%%hero.line2%%</span><span class="in d3" style="display: block; color: #C9CB6A">%%hero.line3%%</span></h1>
+<p class="in d4 hero-lead" style="margin: 0; font-size: clamp(17px, 1.2vw, 21px); line-height: 1.6; color: #DCD6C0; max-width: 520px">%%hero.lead%%</p>
 <div class="in d5 hero-cta" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<button sc-camel-on-click="{{ goQuote }}" style="padding: 17px 28px; background: #E39448; color: #1E1A12; border: none; font-weight: 700; border-radius: 12px; font-size: 16px; cursor: pointer">Cotizar visita</button>
-<button sc-camel-on-click="{{ goWorks }}" style="padding: 17px 8px; background: none; border: none; color: #DCD6C0; font-size: 16px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Ver trabajos</button>
+<button sc-camel-on-click="{{ goQuote }}" style="padding: 17px 28px; background: #E39448; color: #1E1A12; border: none; font-weight: 700; border-radius: 12px; font-size: 16px; cursor: pointer">%%hero.primaryCta%%</button>
+<button sc-camel-on-click="{{ goWorks }}" style="padding: 17px 8px; background: none; border: none; color: #DCD6C0; font-size: 16px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">%%hero.secondaryCta%%</button>
 </div>
 </div>
 <div class="in d2 hero-art" style="flex: 1.35 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -81,8 +81,8 @@
 <section id="servicios" class="pnl tx-c {{ p1 }}" aria-hidden="{{ h1 }}" style="background-color: #F6ECDD; color: #262A1A">
 <div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: 48px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column">
-<span class="in" style="font-size: 14px; color: #6E6550; margin-bottom: 12px">Servicios</span>
-<h2 class="in d1" style="margin: 0 0 28px; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">Todo lo que tu jardín necesita, en una sola visita.</h2>
+<span class="in" style="font-size: 14px; color: #6E6550; margin-bottom: 12px">%%services.kicker%%</span>
+<h2 class="in d1" style="margin: 0 0 28px; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%services.title%%</h2>
 <div class="in d2" style="border-top: 1px solid #DCCDB4">
 <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
 <div style="border-bottom: 1px solid #DCCDB4">
@@ -114,14 +114,13 @@
 <section id="proceso" class="pnl tx-c {{ p2 }}" aria-hidden="{{ h2 }}" style="background-color: #EFE2CC; color: #262A1A">
 <div class="wrap" style="gap: clamp(36px, 6vh, 72px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<h2 class="in" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5vw, 80px); letter-spacing: -0.03em; line-height: 0.95">Cómo trabajamos</h2>
-<p class="in d1" style="margin: 0; font-size: 17px; color: #463F30; max-width: 400px; line-height: 1.55">Simple y sin sorpresas: sabes qué se hace, cuándo y cuánto cuesta antes de que lleguemos.</p>
+<h2 class="in" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5vw, 80px); letter-spacing: -0.03em; line-height: 0.95">%%process.title%%</h2>
+<p class="in d1" style="margin: 0; font-size: 17px; color: #463F30; max-width: 400px; line-height: 1.55">%%process.lead%%</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
-<div class="in d2" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">01</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">Nos escribes</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">Cuéntanos el lugar y el tamaño. Una foto del jardín ayuda mucho.</p></div>
-<div class="in d3" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">02</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">Te cotizamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">Precio claro y fecha de visita. Si es mantención, acordamos la frecuencia.</p></div>
-<div class="in d4" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">03</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">Cortamos y orillamos</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">Llegamos con cortadora, orilladora y herramientas. No necesitas prestar nada.</p></div>
-<div class="in d5" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">04</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">Dejamos todo limpio</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">Rastrillamos, barremos senderos y nos llevamos el pasto cortado.</p></div>
+<sc-for list="{{ steps }}" as="sp" hint-placeholder-count="4">
+<div class="in {{ sp.d }}" style="border-top: 1px solid #262A1A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(44px, 4.5vw, 80px); font-weight: 700; line-height: 1; color: #6B6C2E">{{ sp.n }}</span><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700">{{ sp.title }}</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #463F30">{{ sp.text }}</p></div>
+</sc-for>
 </div>
 </div>
 </section>
@@ -131,8 +130,8 @@
 <div class="wrap" style="gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
 <div>
-<span class="in" style="font-size: 14px; color: #B7B394">Trabajos reales</span>
-<h2 class="in d1" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">Del mar al campo.</h2>
+<span class="in" style="font-size: 14px; color: #B7B394">%%works.kicker%%</span>
+<h2 class="in d1" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%works.title%%</h2>
 </div>
 <div class="in d2" role="group" aria-label="Filtrar trabajos" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(400px, 100%); border-bottom: 1px solid #3C412A">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
@@ -156,8 +155,8 @@
 <div class="wrap" style="flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: stretch; align-content: center">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <div>
-<span class="in" style="font-size: 14px; color: #6E6550">Cotiza</span>
-<h2 class="in d1" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">Cuéntanos qué necesitas.</h2>
+<span class="in" style="font-size: 14px; color: #6E6550">%%quote.kicker%%</span>
+<h2 class="in d1" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: -0.025em; line-height: 1">%%quote.title%%</h2>
 </div>
 <div class="in d2" style="height: 2px; background: #E6D8C2; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{ progress }}; background: #6B6C2E; transition: width .3s ease"></div></div>
 <sc-for list="{{ questions }}" as="q" hint-placeholder-count="3">
@@ -174,12 +173,12 @@
 <div class="in d4" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="flex: 1; position: relative; background: #FFFDF7; border-radius: 6px; padding: clamp(28px, 3vw, 44px); box-shadow: 0 1px 0 #E6D8C2, 0 18px 40px -18px rgba(38,42,26,.35), 0 2px 6px rgba(38,42,26,.08); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: #6E6550; border-bottom: 1px solid #E6D8C2; padding-bottom: 14px; background: #FFFDF7">
-<span>Para: Servicios de jardinería Buchu</span><span>+56 9 8965 4244</span>
+<span>Para: %%company.name%%</span><span>%%company.phoneLabel%%</span>
 </div>
 <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.7; color: #262A1A">{{ quote }}</p>
 </div>
-<a href="{{ waHref }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 24px; background: #E39448; color: #1E1A12; text-decoration: none; font-weight: 700; border-radius: 12px; font-size: 16px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1E1A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>Enviar por WhatsApp</a>
-<p style="margin: 0; text-align: center; font-size: 14px; color: #6E6550">¿Prefieres Facebook? <a href="https://www.facebook.com/people/Servicios-de-jardiner%C3%ADa-Buchu/100063702815987/" target="_blank" rel="noopener" style="color: #5A5C22; text-underline-offset: 4px">Escríbenos ahí</a></p>
+<a href="{{ waHref }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 24px; background: #E39448; color: #1E1A12; text-decoration: none; font-weight: 700; border-radius: 12px; font-size: 16px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1E1A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>%%quote.button%%</a>
+<p style="margin: 0; text-align: center; font-size: 14px; color: #6E6550">¿Prefieres Facebook? <a href="%%company.facebookUrl%%" target="_blank" rel="noopener" style="color: #5A5C22; text-underline-offset: 4px">Escríbenos ahí</a></p>
 </div>
 </div>
 </section>
@@ -187,19 +186,19 @@
 <!-- 5 · CIERRE -->
 <section id="contacto" class="pnl tx-d {{ p5 }}" aria-hidden="{{ h5 }}" style="background-color: #262A1A; color: #F6ECDD">
 <div class="wrap" style="gap: clamp(28px, 4vh, 44px)">
-<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(44px, 6.5vw, 120px); letter-spacing: -0.04em; line-height: 0.88"><span class="in" style="display: block">¿Pasto alto?</span><span class="in d1" style="display: block; color: #C9CB6A">Lo resolvemos.</span></h2>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(44px, 6.5vw, 120px); letter-spacing: -0.04em; line-height: 0.88"><span class="in" style="display: block">%%contact.line1%%</span><span class="in d1" style="display: block; color: #C9CB6A">%%contact.line2%%</span></h2>
 <div class="in d2" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a href="https://wa.me/56989654244" target="_blank" rel="noopener" style="padding: 18px 30px; background: #E39448; color: #1E1A12; text-decoration: none; font-weight: 700; border-radius: 12px; font-size: 17px">Escríbenos al WhatsApp →</a>
-<button sc-camel-on-click="{{ goQuote }}" style="padding: 18px 12px; background: none; border: none; color: #C9CB6A; font-size: 16px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Armar cotización</button>
+<a href="https://wa.me/%%company.whatsappDigits%%" target="_blank" rel="noopener" style="padding: 18px 30px; background: #E39448; color: #1E1A12; text-decoration: none; font-weight: 700; border-radius: 12px; font-size: 17px">%%contact.whatsappCta%%</a>
+<button sc-camel-on-click="{{ goQuote }}" style="padding: 18px 12px; background: none; border: none; color: #C9CB6A; font-size: 16px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">%%contact.quoteCta%%</button>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
-<a class="in d3" href="https://wa.me/56989654244" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; text-decoration: none; color: #F6ECDD; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg><span style="font-size: 13px; color: #B7B394">WhatsApp y teléfono</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">+56 9 8965 4244</span></a>
-<a class="in d3" href="https://www.google.com/maps/search/?api=1&amp;query=Cobquecura%2C+Chile" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; text-decoration: none; color: #F6ECDD; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span style="font-size: 13px; color: #B7B394">Dónde trabajamos</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">Cobquecura · Buchupureo</span></a>
-<a class="in d4" href="https://www.facebook.com/people/Servicios-de-jardiner%C3%ADa-Buchu/100063702815987/" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; text-decoration: none; color: #F6ECDD; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg><span style="font-size: 13px; color: #B7B394">Facebook · 123 seguidores</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">Servicios de jardinería Buchu</span></a>
-<div class="in d4" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span style="font-size: 13px; color: #B7B394">Horario</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">Todos los días</span></div>
+<a class="in d3" href="https://wa.me/%%company.whatsappDigits%%" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; text-decoration: none; color: #F6ECDD; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg><span style="font-size: 13px; color: #B7B394">WhatsApp y teléfono</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">%%company.phoneLabel%%</span></a>
+<a class="in d3" href="https://www.google.com/maps/search/?api=1&amp;query=%%company.mapsQueryUrl%%" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; text-decoration: none; color: #F6ECDD; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span style="font-size: 13px; color: #B7B394">Dónde trabajamos</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">%%company.area%%</span></a>
+<a class="in d4" href="%%company.facebookUrl%%" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; text-decoration: none; color: #F6ECDD; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg><span style="font-size: 13px; color: #B7B394">%%company.facebookLabel%%</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">%%company.name%%</span></a>
+<div class="in d4" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid #3C412A; border-radius: 16px; background: #30351F"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#C9CB6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span style="font-size: 13px; color: #B7B394">Horario</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600">%%company.hours%%</span></div>
 </div>
 <div class="in d5" style="border-top: 1px solid #3C412A; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #B7B394">
-<span>Servicios de jardinería Buchu · Cobquecura, Región de Ñuble</span>
+<span>%%company.name%% · %%company.region%%</span>
 <button sc-camel-on-click="{{ goHome }}" style="background: none; border: none; color: #C9CB6A; font-size: 14px; cursor: pointer; padding: 4px 0">Volver al inicio ↑</button>
 </div>
 </div>

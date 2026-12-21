@@ -1,14 +1,44 @@
 ---
 // Landing de Servicios de jardinería Buchu.
-// La página la monta dc-runtime (React) a partir de dos piezas:
-//   - src/landing/template.html: el HTML de la página, con valores {{ ... }}
-//   - src/landing/logic.js: la clase Component que calcula esos valores
-// Se insertan tal cual con set:html para que Astro no interprete las llaves.
+// La página la monta dc-runtime (React) a partir de:
+//   - src/landing/template.html: el HTML de la landing, con valores {{ ... }} que
+//     calcula la lógica y textos %%seccion.campo%% que salen del contenido
+//   - src/landing/logic.js: la clase Component (escenas, jardín, galería, cotizador)
+//   - src/data/content.json: textos, fotos y datos de contacto (editable en Pages CMS)
 import template from '../landing/template.html?raw';
 import logic from '../landing/logic.js?raw';
+import content from '../data/content.json';
 
-const title = 'Buchu Jardinería';
-const description = 'Servicios de jardinería Buchu: corte de pasto, poda, desmalezado y mantención de jardines y parcelas en Cobquecura, Buchupureo y alrededores.';
+// Las imágenes de Pages CMS se guardan como /images/...; en la página se usan
+// relativas para que funcionen en la raíz o bajo /buchu_gardening/.
+const rel = (path = '') => String(path).replace(/^\/+/, '');
+const esc = (v = '') => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const digits = (v = '') => String(v).replace(/\D/g, '');
+
+const values = {
+  ...content,
+  company: {
+    ...content.company,
+    whatsappDigits: digits(content.company.whatsapp),
+    mapsQueryUrl: encodeURIComponent(content.company.mapsQuery || '').replace(/%20/g, '+'),
+  },
+};
+const lookup = (key) => key.split('.').reduce((o, k) => (o == null ? undefined : o[k]), values);
+const html = template.replace(/%%([\w.]+)%%/g, (_, key) => {
+  const v = lookup(key);
+  if (v === undefined) throw new Error(`Falta el texto "${key}" en src/data/content.json`);
+  return esc(v);
+});
+
+const data = {
+  whatsapp: digits(content.company.whatsapp),
+  photos: (content.works.photos || []).map((p) => ({ src: rel(p.image), alt: p.alt || '', tags: p.tags || [], size: p.size || 'normal' })),
+  services: (content.services.items || []).map((s) => ({ name: s.name, src: rel(s.image), text: s.text || '', points: s.points || [] })),
+  steps: content.process.steps || [],
+};
+const dataScript = `window.__BUCHU__ = ${JSON.stringify(data).replace(/</g, '\\u003c')};`;
+
+const { title, description } = content.seo;
 const props = JSON.stringify({ $preview: { width: 1440, height: 900 } });
 ---
 <!doctype html>
@@ -26,11 +56,12 @@ const props = JSON.stringify({ $preview: { width: 1440, height: 900 } });
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
+<script is:inline set:html={dataScript}></script>
 <script is:inline src="js/resources.js"></script>
 <script is:inline src="js/dc-runtime.js"></script>
 </head>
 <body>
-<x-dc set:html={template}></x-dc>
+<x-dc set:html={html}></x-dc>
 <script is:inline type="text/x-dc" data-dc-script="" data-props={props} set:html={logic}></script>
 </body>
 </html>
