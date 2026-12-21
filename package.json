@@ -1,8 +1,9 @@
 {
-  "name": "buchu-jardineria-landing",
+  "name": "buchu_gardening",
   "private": true,
   "type": "module",
   "version": "1.0.0",
+  "homepage": "https://felipebarraza6.github.io/buchu_gardening/",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
