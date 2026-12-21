@@ -10,7 +10,7 @@ Requiere Node 18.20 o superior (el deploy usa Node 22).
 
 ```bash
 npm install
-npm run dev       # servidor local con recarga: http://localhost:4321/buchu-jardineria-landing/
+npm run dev       # servidor local con recarga: http://localhost:4321/buchu_gardening/
 npm run build     # genera el sitio en dist/
 npm run preview   # sirve dist/ para revisarlo
 ```
@@ -38,7 +38,7 @@ public/assets/fonts/      Fuentes woff2 y su licencia (OFL)
 - Textos y estructura: `src/landing/template.html`.
 - Comportamiento: `src/landing/logic.js`.
 - Fotos de la galería: la lista `P` en `renderVals()` de `logic.js`, que apunta a `assets/fotos/`.
-- Todas las rutas son relativas, así que el sitio funciona igual en la raíz de un dominio o bajo `/buchu-jardineria-landing/`.
+- Todas las rutas son relativas, así que el sitio funciona igual en la raíz de un dominio o bajo `/buchu_gardening/`.
 
 ## Publicar en GitHub Pages
 
@@ -46,7 +46,7 @@ El workflow `.github/workflows/pages.yml` construye con Astro y publica `dist/` 
 
 1. En el repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Haz push a `main` (o corre el workflow a mano en **Actions**).
-3. El sitio queda en `https://felipebarraza6.github.io/buchu-jardineria-landing/`.
+3. El sitio queda en `https://felipebarraza6.github.io/buchu_gardening/`.
 
 Si cambias el nombre del repo o usas un dominio propio, ajusta `base` y `site` en `astro.config.mjs`.
 
